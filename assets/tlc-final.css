@@ -1,0 +1,56 @@
+/* Shared final usability improvements, respecting the original palette. */
+.tlc-home-services{padding:42px 0;text-align:center}
+.tlc-home-services h2{font-size:clamp(1.6rem,3vw,2.2rem);margin-bottom:8px}
+.tlc-home-services p{margin:0 auto 18px;max-width:720px}
+.tlc-home-service-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin:20px 0 24px}
+.tlc-home-service-grid a{border:1px solid var(--line);background:var(--card);padding:12px;border-radius:var(--radius);font-weight:600;text-decoration:underline;text-underline-offset:3px}
+.tlc-home-service-grid a:hover{border-color:var(--rose)}
+.tlc-season-links{font-size:.95rem;line-height:2;overflow-wrap:anywhere}
+.tlc-season-links a,.tlc-form-status a,.tlc-form-privacy a{text-decoration:underline;text-underline-offset:3px}
+.tlc-form-status,.tlc-form-privacy{font-size:.9rem;line-height:1.5;margin:8px 0;color:var(--ink-soft)}
+.tlc-form-status:empty{display:none}
+.tlc-form-status[hidden]{display:none}
+button:disabled{cursor:not-allowed;opacity:.7}
+/* Keep permanent service navigation visible on narrow devices, rather than
+   clipping its dropdown inside the old horizontally scrolling header. */
+html{scroll-padding-top:100px}
+@media(max-width:700px){
+  html{scroll-padding-top:145px}
+  header.nav .nav-inner{flex-wrap:wrap!important;justify-content:center!important;padding:9px 14px!important;gap:6px!important}
+  header.nav .nav-links{flex:1 0 100%!important;flex-wrap:wrap!important;justify-content:center!important;overflow:visible!important;padding:0!important;mask-image:none!important;-webkit-mask-image:none!important;gap:6px 13px!important}
+  .tlc-home-services{padding:30px 0}
+}
+
+/* Recurring occasion promotion — a concise hero panel, not a duplicate H1. */
+:root:not([data-tlc-theme])[data-tlc-occasion="valentines-day"]{--rose:#9D4962;--rose-deep:#763249;--sage:#763249;--tlc-promo-bg:#FBE9EE}
+:root:not([data-tlc-theme])[data-tlc-occasion="christmas"]{--rose:#B8446A;--rose-deep:#933654;--tlc-promo-bg:#F9E9EC}
+:root:not([data-tlc-theme])[data-tlc-occasion="easter"]{--rose:#B4577A;--rose-deep:#933F60;--tlc-promo-bg:#FCEDF0}
+:root:not([data-tlc-theme])[data-tlc-occasion="mothers-day"]{--rose:#AE5C78;--rose-deep:#8A4560;--tlc-promo-bg:#FCEEF2}
+:root:not([data-tlc-theme])[data-tlc-occasion="fathers-day"]{--rose:#7A4B30;--rose-deep:#5A3622;--tlc-promo-bg:#F6EDE3}
+.tlc-promotion[hidden],.tlc-occasion-notice[hidden],#tlc-promotion-alternative[hidden]{display:none!important}
+.tlc-promotion{max-width:530px;margin:20px auto 18px;padding:14px 20px;border:1px solid var(--rose);border-radius:var(--radius);background:var(--tlc-promo-bg,#FFF8F5);color:var(--ink);text-align:center}
+.tlc-promotion-title{font-family:'Fraunces',Georgia,serif;color:var(--rose-deep);font-size:clamp(1.3rem,3vw,1.8rem);font-weight:500;text-decoration:underline;text-underline-offset:4px;display:block}
+.hero .tlc-promotion p{font-size:.95rem;margin:4px 0 0}
+#tlc-promotion-alternative{display:block;margin-top:8px;font-size:.9rem;text-decoration:underline}
+.hero .tlc-occasion-notice{font-size:.92rem;font-weight:600;color:var(--rose-deep);margin:10px auto 12px}
+
+.tlc-current-menu[hidden]{display:none!important}
+.tlc-current-menu{display:inline-block;color:var(--rose-deep);font-size:.9rem;text-decoration:underline;text-underline-offset:3px;margin:0 auto 16px}
+:root:not([data-tlc-theme])[data-tlc-occasion] .hero{background:linear-gradient(180deg,var(--tlc-promo-bg,#F3F0DC),var(--bg))}
+:root:not([data-tlc-theme])[data-tlc-occasion] .hero h1{color:var(--rose-deep)}
+
+
+
+/* Retain local context when the homepage displays the selected original hero. */
+.tlc-hero-local[hidden]{display:none!important}
+.hero .tlc-hero-local{font-size:.78rem;letter-spacing:.13em;text-transform:uppercase;font-weight:700;color:var(--rose-deep);margin:0 0 14px}
+
+/* Keep the permanent local-search heading in the DOM and visible, with the
+   selected occasion statement using its original full-size headline style. */
+.tlc-theme-statement[hidden]{display:none!important}
+:root[data-tlc-theme] .hero #tlc-theme-heading {
+  font-family:'Karla',sans-serif!important;font-size:.78rem!important;
+  font-weight:700!important;font-style:normal!important;line-height:1.5!important;
+  text-transform:uppercase;letter-spacing:.11em!important;color:var(--rose-deep)!important;
+  margin:0 0 14px!important;
+}

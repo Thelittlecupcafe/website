@@ -1,0 +1,24 @@
+/* Shared services navigation. Native details/summary works without JavaScript. */
+.tlc-services { position: relative; display: inline-block; }
+.tlc-services > summary { font-family: inherit; font-size: .88rem; font-weight: 700; cursor: pointer; color: var(--ink); list-style: none; white-space: nowrap; border-bottom: 1px solid transparent; padding: 2px 0; }
+.tlc-services > summary::-webkit-details-marker { display: none; }
+.tlc-services > summary::after { content: ' ▾'; font-size: .75em; }
+.tlc-services[open] > summary::after { content: ' ▴'; }
+.tlc-services > summary:hover { border-color: var(--rose-deep); }
+.tlc-services > summary:focus-visible, .tlc-services-list a:focus-visible { outline: 2px solid var(--rose-deep); outline-offset: 3px; }
+.tlc-services-list { position: absolute; z-index: 101; top: calc(100% + 10px); right: 0; min-width: 255px; width: max-content; max-width: calc(100vw - 32px); max-height: 60vh; overflow: auto; margin: 0; padding: 8px; list-style: none; color: var(--ink); background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); text-align: left; }
+.tlc-services-list a { display: block; white-space: normal; padding: 9px 11px; border: 0; border-radius: 5px; text-decoration: none; font-size: .91rem; line-height: 1.3; color: var(--ink); }
+.tlc-services-list a:hover, .tlc-services-list a[aria-current="page"] { background: var(--bg); color: var(--rose-deep); }
+.tlc-footer-services { margin: 18px auto 14px; max-width: 850px; }
+.tlc-footer-services strong { font-size: .88rem; }
+.tlc-footer-services ul { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 18px; list-style: none; margin: 7px 0 0; padding: 0; }
+.tlc-footer-services a { font-size: .88rem; text-decoration: underline; text-underline-offset: 2px; }
+@media (max-width: 960px) { .tlc-services-list { right: auto; left: 50%; transform: translateX(-50%); } }
+@media (max-width: 760px) { .tlc-services > summary { font-size: .78rem; } }
+@media (max-width: 460px) { .tlc-services[open] .tlc-services-list { position: fixed; top: auto; left: 16px; right: 16px; transform: none; width: auto; min-width: 0; max-height: 50vh; } }
+/* Give the existing seasonal header room for one additional menu item. */
+@media (min-width: 761px) and (max-width: 1150px) {
+  header.nav .nav-links { flex-wrap: wrap; justify-content: flex-end; gap: 8px 15px; }
+  header.nav .nav-inner { gap: 16px; }
+  header.nav .logo { flex-shrink: 0; }
+}
